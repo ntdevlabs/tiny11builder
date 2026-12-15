@@ -40,7 +40,7 @@ public sealed partial class BuildEngine
         public List<UpdatePackageResult> Updates { get; } = [];
         public IReadOnlyList<ImageInventoryItem> UpdatePackageStates { get; set; } = [];
         public List<FeatureRemovalVerification> Features { get; } = [];
-        public List<RemovalVerification> Capabilities { get; } = [];
+        public List<RemovalVerification> Capabilities { get; } = ;
         public ResumeCheckpoint? Checkpoint { get; set; }
         public List<string> Warnings { get; } = [];
         public TimeSpan TotalActive => PriorActive + Elapsed.Elapsed;
