@@ -105,7 +105,16 @@ public sealed class CompatibilityTests
         Assert.Empty(xml.Descendants(ns + "UserAccounts"));
         Assert.Empty(xml.Descendants(ns + "AutoLogon"));
         Assert.Empty(xml.Descendants(ns + "AcceptEula"));
+        Assert.Equal("true", xml.Descendants(ns + "OOBE").Single().Element(ns + "HideOnlineAccountScreens")!.Value);
         Assert.Equal("false", xml.Descendants(ns + "DynamicUpdate").Single().Element(ns + "Enable")!.Value);
+    }
+
+    [Fact]
+    public void Unattend_keeps_online_account_screens_when_local_account_setup_is_not_requested()
+    {
+        XNamespace ns = "urn:schemas-microsoft-com:unattend";
+        var xml = XDocument.Parse(UnattendBuilder.Create(Image(29689, "x64"), new()));
+        Assert.Empty(xml.Descendants(ns + "HideOnlineAccountScreens"));
     }
 
     [Fact]

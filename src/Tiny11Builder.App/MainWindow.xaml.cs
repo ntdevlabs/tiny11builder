@@ -1065,6 +1065,7 @@ public sealed partial class MainWindow : Window
         NativePayloadConsent.IsChecked = false;
         recipeIsoSizeLimit = null;
         ShrinkBootCheck.IsChecked = false;
+        LocalAccountCheck.IsOn = BuildModeDefaults.PreferLocalAccount(SelectedMode);
         applyingMode = false;
         UpdateModePresentation();
         UpdateCounts();

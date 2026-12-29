@@ -58,6 +58,12 @@ internal static class PresetRemovalPreview
     }
 }
 
+internal static class BuildModeDefaults
+{
+    public static bool PreferLocalAccount(BuildMode mode) =>
+        mode is BuildMode.Tiny11 or BuildMode.Tiny11Core;
+}
+
 internal static class InventoryTextExport
 {
     // Export the inventory itself, never a filtered ItemsSource or a set of removal selections.

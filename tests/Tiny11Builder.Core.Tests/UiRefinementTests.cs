@@ -116,6 +116,13 @@ public sealed class UiRefinementTests
         Assert.Empty(PresetRemovalPreview.ForMode(BuildMode.Custom));
     }
 
+    [Theory]
+    [InlineData(BuildMode.Tiny11, true)]
+    [InlineData(BuildMode.Tiny11Core, true)]
+    [InlineData(BuildMode.Custom, false)]
+    public void Offline_local_account_setup_defaults_on_for_Tiny11_presets_only(BuildMode mode, bool expected) =>
+        Assert.Equal(expected, BuildModeDefaults.PreferLocalAccount(mode));
+
     [Fact]
     public void Preset_policy_text_does_not_claim_Edge_is_kept_when_its_file_group_removes_it()
     {

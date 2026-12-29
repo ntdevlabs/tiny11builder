@@ -327,7 +327,7 @@
     "Text.InstallWindowsUsingCompressedSystemFilesToReduceDisk": "Install Windows using compressed system files to reduce disk usage.",
     "Text.NETFramework35": ".NET Framework 3.5",
     "Text.IncludeSupportForOlderAppsRequiredSourceFilesMust": "Include support for older apps. Required source files must be present in the ISO.",
-    "Text.LocalAccountSetup": "Local-account setup",
+    "Text.LocalAccountSetup": "Offline and local-account setup",
     "Text.PreferLocalSignInDuringSetupSomeNewerBuilds": "Prefer local sign-in during setup. Some newer builds may still request a Microsoft account.",
     "Text.KeepWorkingFiles": "Keep working files",
     "Text.RetainTheModifiedInstallationMediaAfterTheISOIs": "Retain the modified installation media after the ISO is saved. Uses more disk space.",
