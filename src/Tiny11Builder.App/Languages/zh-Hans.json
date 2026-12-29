@@ -327,7 +327,7 @@
     "Text.InstallWindowsUsingCompressedSystemFilesToReduceDisk": "使用压缩的系统文件安装 Windows，减少磁盘占用。",
     "Text.NETFramework35": ".NET Framework 3.5",
     "Text.IncludeSupportForOlderAppsRequiredSourceFilesMust": "添加对旧版应用的支持。ISO 中必须包含所需的源文件。",
-    "Text.LocalAccountSetup": "本地账户设置",
+    "Text.LocalAccountSetup": "离线和本地账户设置",
     "Text.PreferLocalSignInDuringSetupSomeNewerBuilds": "安装时优先使用本地账户。某些较新的 Windows 版本仍可能要求微软账户。",
     "Text.KeepWorkingFiles": "保留工作文件",
     "Text.RetainTheModifiedInstallationMediaAfterTheISOIs": "保存 ISO 后，保留修改后的安装介质。这会占用更多磁盘空间。",

@@ -53,8 +53,15 @@ public sealed class NativeTests(Xunit.Abstractions.ITestOutputHelper output)
             Assert.Equal(4, defender!.GetValue("Start"));
         }
         using (var hive = OfflineRegistry.Load(Path.Combine(mount, @"Windows\System32\config\SOFTWARE"), false))
-        using (var key = hive.Root.OpenSubKey(@"Policies\Microsoft\Windows\DataCollection"))
-            Assert.Equal(1, key!.GetValue("AllowTelemetry"));
+        {
+            using (var key = hive.Root.OpenSubKey(@"Policies\Microsoft\Windows\DataCollection"))
+                Assert.Equal(1, key!.GetValue("AllowTelemetry"));
+            using (var oobe = hive.Root.OpenSubKey(@"Microsoft\Windows\CurrentVersion\OOBE"))
+            {
+                Assert.Equal(1, oobe!.GetValue("BypassNRO"));
+                Assert.Equal(1, oobe.GetValue("DisableOnline"));
+            }
+        }
         Assert.Empty(Directory.EnumerateFiles(Path.GetDirectoryName(mount)!, "*.hive.json"));
         using var machine = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64);
         Assert.DoesNotContain(machine.GetSubKeyNames(), key => key.StartsWith("Tiny11Builder_Offline_", StringComparison.Ordinal));

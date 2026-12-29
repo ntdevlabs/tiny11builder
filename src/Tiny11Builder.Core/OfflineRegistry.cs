@@ -36,7 +36,12 @@ public sealed class OfflineRegistry : IOfflineRegistry
                 Set(value.Hive switch { PolicyHive.Software => software, PolicyHive.DefaultUser => user, _ => system },
                     value.Key.Replace("{ControlSet}", controlSet, StringComparison.Ordinal), value.Name, value.Value, log);
         if (recipe.PreferLocalAccount)
+        {
             Set(software, @"Microsoft\Windows\CurrentVersion\OOBE", "BypassNRO", 1, log);
+            // The legacy Core builder also set DisableOnline; BypassNRO alone can leave
+            // the network page in place even when the Microsoft-account screens are hidden.
+            Set(software, @"Microsoft\Windows\CurrentVersion\OOBE", "DisableOnline", 1, log);
+        }
         if (recipe.Flavor == BuildFlavor.Core)
         {
             foreach (var control in system.GetSubKeyNames().Where(key =>

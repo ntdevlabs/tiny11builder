@@ -463,8 +463,8 @@
                             <Border Style="{StaticResource Card}">
                                 <Grid ColumnSpacing="20"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                     <FontIcon Glyph="&#xE77B;" FontSize="36" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
-                                    <StackPanel Grid.Column="1" Spacing="6"><TextBlock Text="Local-account setup" FontSize="18" FontWeight="SemiBold" local:Translation.Properties="Text=Text.LocalAccountSetup"/><TextBlock Text="Prefer local sign-in during setup. Some newer builds may still request a Microsoft account." Style="{StaticResource Secondary}" local:Translation.Properties="Text=Text.PreferLocalSignInDuringSetupSomeNewerBuilds"/></StackPanel>
-                                    <ToggleSwitch x:Name="LocalAccountCheck" Grid.Column="2" OffContent="Off" OnContent="On" AutomationProperties.Name="Local-account setup" local:Translation.Properties="OffContent=Common.Off;OnContent=Common.On;AutomationProperties.Name=Text.LocalAccountSetup"/>
+                                    <StackPanel Grid.Column="1" Spacing="6"><TextBlock Text="Offline and local-account setup" FontSize="18" FontWeight="SemiBold" local:Translation.Properties="Text=Text.LocalAccountSetup"/><TextBlock Text="Prefer local sign-in during setup. Some newer builds may still request a Microsoft account." Style="{StaticResource Secondary}" local:Translation.Properties="Text=Text.PreferLocalSignInDuringSetupSomeNewerBuilds"/></StackPanel>
+                                    <ToggleSwitch x:Name="LocalAccountCheck" Grid.Column="2" OffContent="Off" OnContent="On" AutomationProperties.Name="Offline and local-account setup" local:Translation.Properties="OffContent=Common.Off;OnContent=Common.On;AutomationProperties.Name=Text.LocalAccountSetup"/>
                                 </Grid>
                             </Border>
                             <Border Style="{StaticResource Card}">
